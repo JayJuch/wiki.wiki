@@ -2,12 +2,12 @@
 This page presents techniques and tools for tracking down memory leaks in Java.
 A typical memory leak in Java are actually not leaks in the traditional sense where memory is lost, having no way to refer to it. Leaks in Java are simply objects that are kept alive due to an unexpected reference to the object. A common example of a leak is in the area of collection management. Let's say an object was added to a collection but there is a hole in the removal process that allows the object to be forgotten and left in the collection forever. Take a look at the pseudo code below, do you see how object x could be leaked?
 
-> foo() {
->     X x = new X();
->     this.someCollection.add(x);
->     this.doSomeWork(x);
->     this.someCollection.delete(x);
-> }
+> foo() {<br>
+>     X x = new X();<br>
+>     this.someCollection.add(x);<br>
+>     this.doSomeWork(x);<br>
+>     this.someCollection.delete(x);<br>
+> }<br>
 
 What happens if there was an exception inside doSomeWork()? The delete() line would not be executed leading to a leak.
 Like most bugs, your chances of success in locating a leak is highly dependent on the reproducibility with the added criteria of how many iterations it takes to get to a noticeable memory growth. A worst case example would be a very slow memory growth, say sporadic growth of 1 per iteration. In a very good case, you would see a steady build up of your custom object type which happens to takes up many megabytes each (for example, an image handler which could be holding many megabytes of data would be easy to spot).
